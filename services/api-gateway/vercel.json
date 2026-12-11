@@ -1,5 +1,6 @@
 {
   "version": 2,
+  "installCommand": "cd ../.. && npm install",
   "buildCommand": "cd ../.. && npm run build:shared && npm run build:services",
   "rewrites": [
     {
