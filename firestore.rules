@@ -1,0 +1,536 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ===============================================================
+    // Assumed Data Model
+    // ===============================================================
+    //
+    // Collection: users
+    // Document ID: {userId} (Firebase Auth UID)
+    // Fields:
+    //   - uid: string (required, immutable, == userId)
+    //   - email: string (required, valid email, max 160 chars, PII - owner read only)
+    //   - fullName: string (required, 2..120 chars)
+    //   - primaryRole: string (required, enum ['student', 'founder', 'campus_admin', 'staff']; client create limited to ['student', 'founder']; immutable on update)
+    //   - avatarInitials: string (required, 1..4 chars)
+    //   - headline: string (optional, max 180 chars)
+    //   - city: string (optional, max 80 chars)
+    //   - emailNotifications: bool (required)
+    //   - isSuspended: bool (required, must be false on create, immutable by client)
+    //   - createdAt: timestamp (required, immutable)
+    //   - updatedAt: timestamp (required)
+    //
+    // Collection: student_profiles
+    // Document ID: {userId} (Firebase Auth UID)
+    // Fields:
+    //   - uid: string (required, immutable, == userId)
+    //   - collegeName: string (required, max 150 chars)
+    //   - degree: string (required, max 100 chars)
+    //   - graduationYear: int (required, 2020..2035)
+    //   - skills: list<string> (required, max 25 items)
+    //   - availability: string (required, max 120 chars)
+    //   - bio: string (required, max 1000 chars)
+    //   - proofCards: list<map> (required, max 6 items)
+    //   - resumeFilename: string (optional, max 180 chars)
+    //   - resumePrivacy: string (required, enum ['applied_only', 'verified_founders', 'private'])
+    //   - campusDataSharing: bool (required)
+    //   - updatedAt: timestamp (required)
+    //
+    // Collection: organizations
+    // Document ID: {orgId}
+    // Fields:
+    //   - slug: string (required, 2..80 chars)
+    //   - name: string (required, 2..120 chars)
+    //   - orgType: string (required, enum ['startup', 'college'], immutable)
+    //   - tagline: string (required, max 200 chars)
+    //   - description: string (required, max 2000 chars)
+    //   - websiteUrl: string (optional, max 300 chars)
+    //   - domain: string (required, max 120 chars)
+    //   - city: string (required, max 80 chars)
+    //   - teamSize: string (required, max 40 chars)
+    //   - stage: string (required, max 40 chars)
+    //   - verificationStatus: string (required, enum ['unverified', 'pending', 'verified', 'changes_requested', 'suspended']; clients cannot set 'verified')
+    //   - verificationEvidence: string (optional, max 600 chars)
+    //   - ownerUid: string (required, immutable)
+    //   - memberUids: list<string> (required, max 20 items)
+    //   - createdAt: timestamp (required, immutable)
+    //   - updatedAt: timestamp (required)
+    //
+    // Collection: listings
+    // Document ID: {listingId}
+    // Fields:
+    //   - organizationId: string (required, immutable)
+    //   - orgName: string (required, max 120 chars)
+    //   - orgSlug: string (required, max 80 chars)
+    //   - createdByUid: string (required, immutable)
+    //   - founderName: string (required, max 120 chars)
+    //   - slug: string (required, 3..140 chars)
+    //   - title: string (required, 4..140 chars)
+    //   - mission: string (required, 10..2000 chars)
+    //   - expectedDeliverables: string (required, 10..2000 chars)
+    //   - stipendPaise: int (required, 0..50000000)
+    //   - unpaidDisclosure: string (optional, max 400 chars)
+    //   - workMode: string (required, enum ['onsite', 'hybrid', 'remote'])
+    //   - city: string (required, max 80 chars)
+    //   - durationWeeks: int (required, 4..52)
+    //   - workloadHoursPerWeek: int (required, 5..45)
+    //   - eligibility: string (required, max 500 chars)
+    //   - promptQuestion: string (required, max 400 chars)
+    //   - skills: list<string> (required, max 10 items)
+    //   - status: string (required, enum ['draft', 'pending_review', 'published', 'changes_requested', 'paused', 'closed', 'suspended'])
+    //   - startsAt: timestamp (required)
+    //   - deadlineAt: timestamp (required)
+    //   - createdAt: timestamp (required, immutable)
+    //   - updatedAt: timestamp (required)
+    //
+    // Collection: applications
+    // Document ID: {applicationId}
+    // Fields:
+    //   - listingId: string (required, immutable)
+    //   - organizationId: string (required, immutable)
+    //   - studentUid: string (required, immutable)
+    //   - orgMemberUids: list<string> (required, max 20 items)
+    //   - stage: string (required, enum ['applied', 'shortlisted', 'interview', 'offer', 'accepted', 'declined', 'withdrawn', 'closed'])
+    //   - proofTitle: string (required, 3..160 chars)
+    //   - proofUrl: string (required, valid URL, max 400 chars)
+    //   - promptAnswer: string (required, 10..2000 chars)
+    //   - sharedResume: bool (required)
+    //   - version: int (required, >= 1)
+    //   - createdAt: timestamp (required, immutable)
+    //   - updatedAt: timestamp (required)
+    //
+    // Subcollection: applications/{applicationId}/events/{eventId}
+    // Subcollection: conversations/{conversationId} & messages/{messageId}
+    // Collection: saved_listings/{docId}
+    // Collection: office_hours/{sessionId} & rsvps/{userId}
+    // Collection: reports/{reportId}
+    // Collection: staff_roles/{userId} (server-only writes)
+    // Collection: audit_events/{eventId} (server-only)
+    // ===============================================================
+
+    // ===============================================================
+    // Helper Functions
+    // ===============================================================
+
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    function isDocOwner() {
+      return isAuthenticated() && request.auth.uid == resource.data.uid;
+    }
+
+    function isStaff() {
+      return isAuthenticated() &&
+        exists(/databases/$(database)/documents/staff_roles/$(request.auth.uid)) &&
+        get(/databases/$(database)/documents/staff_roles/$(request.auth.uid)).data.isActive == true;
+    }
+
+    function uidUnchanged() {
+      return !('uid' in request.resource.data) ||
+        request.resource.data.uid == request.auth.uid;
+    }
+
+    function uidNotModified() {
+      return !('uid' in request.resource.data) ||
+        request.resource.data.uid == resource.data.uid;
+    }
+
+    function hasRequiredFields(fields) {
+      return request.resource.data.keys().hasAll(fields);
+    }
+
+    function hasOnlyAllowedFields(fields) {
+      return request.resource.data.keys().hasOnly(fields);
+    }
+
+    function areImmutableFieldsUnchanged(fields) {
+      return !request.resource.data.diff(resource.data).affectedKeys().hasAny(fields);
+    }
+
+    function validStringLength(field, minLen, maxLen) {
+      return request.resource.data[field] is string &&
+        request.resource.data[field].size() >= minLen &&
+        request.resource.data[field].size() <= maxLen;
+    }
+
+    function isValidOptionalString(field, minLen, maxLen) {
+      return !(field in request.resource.data) ||
+        (request.resource.data[field] is string &&
+         request.resource.data[field].size() >= minLen &&
+         request.resource.data[field].size() <= maxLen);
+    }
+
+    function isValidEmail(email) {
+      return email is string &&
+        email.size() <= 160 &&
+        email.matches("^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$");
+    }
+
+    function isValidUrl(url) {
+      return url is string &&
+        url.size() <= 400 &&
+        (url.matches("^https://.*") || url.matches("^http://.*"));
+    }
+
+    function isValidList(list, maxSize) {
+      return list is list && list.size() <= maxSize;
+    }
+
+    // ===============================================================
+    // Domain Validators (used in BOTH create and update)
+    // ===============================================================
+
+    function isValidUser(data) {
+      return hasOnlyAllowedFields([
+          'uid', 'email', 'fullName', 'primaryRole', 'avatarInitials',
+          'headline', 'city', 'emailNotifications', 'isSuspended', 'createdAt', 'updatedAt'
+        ]) &&
+        hasRequiredFields(['uid', 'email', 'fullName', 'primaryRole', 'avatarInitials', 'emailNotifications', 'isSuspended', 'createdAt', 'updatedAt']) &&
+        isValidEmail(data.email) &&
+        validStringLength('fullName', 2, 120) &&
+        data.primaryRole in ['student', 'founder', 'campus_admin', 'staff'] &&
+        validStringLength('avatarInitials', 1, 4) &&
+        isValidOptionalString('headline', 0, 180) &&
+        isValidOptionalString('city', 0, 80) &&
+        data.emailNotifications is bool &&
+        data.isSuspended is bool &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidStudentProfile(data) {
+      return hasOnlyAllowedFields([
+          'uid', 'collegeName', 'degree', 'graduationYear', 'skills',
+          'availability', 'bio', 'proofCards', 'resumeFilename', 'resumePrivacy',
+          'campusDataSharing', 'updatedAt'
+        ]) &&
+        hasRequiredFields(['uid', 'collegeName', 'degree', 'graduationYear', 'skills', 'availability', 'bio', 'proofCards', 'resumePrivacy', 'campusDataSharing', 'updatedAt']) &&
+        validStringLength('collegeName', 0, 150) &&
+        validStringLength('degree', 0, 100) &&
+        data.graduationYear is int && data.graduationYear >= 2020 && data.graduationYear <= 2035 &&
+        isValidList(data.skills, 25) &&
+        validStringLength('availability', 0, 120) &&
+        validStringLength('bio', 0, 1000) &&
+        isValidList(data.proofCards, 6) &&
+        isValidOptionalString('resumeFilename', 0, 180) &&
+        data.resumePrivacy in ['applied_only', 'verified_founders', 'private'] &&
+        data.campusDataSharing is bool &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidOrganization(data) {
+      return hasOnlyAllowedFields([
+          'slug', 'name', 'orgType', 'tagline', 'description', 'websiteUrl', 'domain',
+          'city', 'teamSize', 'stage', 'verificationStatus', 'verificationEvidence',
+          'ownerUid', 'memberUids', 'createdAt', 'updatedAt'
+        ]) &&
+        hasRequiredFields(['slug', 'name', 'orgType', 'tagline', 'description', 'domain', 'city', 'teamSize', 'stage', 'verificationStatus', 'ownerUid', 'memberUids', 'createdAt', 'updatedAt']) &&
+        validStringLength('slug', 2, 80) &&
+        validStringLength('name', 2, 120) &&
+        data.orgType in ['startup', 'college'] &&
+        validStringLength('tagline', 0, 200) &&
+        validStringLength('description', 0, 2000) &&
+        isValidOptionalString('websiteUrl', 0, 300) &&
+        validStringLength('domain', 2, 120) &&
+        validStringLength('city', 2, 80) &&
+        validStringLength('teamSize', 1, 40) &&
+        validStringLength('stage', 1, 40) &&
+        data.verificationStatus in ['unverified', 'pending', 'verified', 'changes_requested', 'suspended'] &&
+        isValidOptionalString('verificationEvidence', 0, 600) &&
+        data.ownerUid is string && data.ownerUid.size() <= 128 &&
+        isValidList(data.memberUids, 20) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidListing(data) {
+      return hasOnlyAllowedFields([
+          'organizationId', 'orgName', 'orgSlug', 'createdByUid', 'founderName', 'slug',
+          'title', 'mission', 'expectedDeliverables', 'stipendPaise', 'unpaidDisclosure',
+          'workMode', 'city', 'durationWeeks', 'workloadHoursPerWeek', 'eligibility',
+          'promptQuestion', 'skills', 'status', 'startsAt', 'deadlineAt', 'createdAt', 'updatedAt'
+        ]) &&
+        hasRequiredFields(['organizationId', 'orgName', 'orgSlug', 'createdByUid', 'founderName', 'slug', 'title', 'mission', 'expectedDeliverables', 'stipendPaise', 'workMode', 'city', 'durationWeeks', 'workloadHoursPerWeek', 'eligibility', 'promptQuestion', 'skills', 'status', 'startsAt', 'deadlineAt', 'createdAt', 'updatedAt']) &&
+        validStringLength('organizationId', 1, 128) &&
+        validStringLength('orgName', 2, 120) &&
+        validStringLength('orgSlug', 2, 80) &&
+        validStringLength('createdByUid', 1, 128) &&
+        validStringLength('founderName', 2, 120) &&
+        validStringLength('slug', 3, 140) &&
+        validStringLength('title', 4, 140) &&
+        validStringLength('mission', 10, 2000) &&
+        validStringLength('expectedDeliverables', 10, 2000) &&
+        data.stipendPaise is int && data.stipendPaise >= 0 && data.stipendPaise <= 50000000 &&
+        isValidOptionalString('unpaidDisclosure', 0, 400) &&
+        data.workMode in ['onsite', 'hybrid', 'remote'] &&
+        validStringLength('city', 2, 80) &&
+        data.durationWeeks is int && data.durationWeeks >= 4 && data.durationWeeks <= 52 &&
+        data.workloadHoursPerWeek is int && data.workloadHoursPerWeek >= 5 && data.workloadHoursPerWeek <= 45 &&
+        validStringLength('eligibility', 5, 500) &&
+        validStringLength('promptQuestion', 10, 400) &&
+        isValidList(data.skills, 10) &&
+        data.status in ['draft', 'pending_review', 'published', 'changes_requested', 'paused', 'closed', 'suspended'] &&
+        data.startsAt is timestamp &&
+        data.deadlineAt is timestamp &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidApplication(data) {
+      return hasOnlyAllowedFields([
+          'listingId', 'organizationId', 'studentUid', 'orgMemberUids', 'stage',
+          'proofTitle', 'proofUrl', 'promptAnswer', 'sharedResume', 'version',
+          'createdAt', 'updatedAt'
+        ]) &&
+        hasRequiredFields(['listingId', 'organizationId', 'studentUid', 'orgMemberUids', 'stage', 'proofTitle', 'proofUrl', 'promptAnswer', 'sharedResume', 'version', 'createdAt', 'updatedAt']) &&
+        validStringLength('listingId', 1, 128) &&
+        validStringLength('organizationId', 1, 128) &&
+        validStringLength('studentUid', 1, 128) &&
+        isValidList(data.orgMemberUids, 20) &&
+        data.stage in ['applied', 'shortlisted', 'interview', 'offer', 'accepted', 'declined', 'withdrawn', 'closed'] &&
+        validStringLength('proofTitle', 3, 160) &&
+        isValidUrl(data.proofUrl) &&
+        validStringLength('promptAnswer', 10, 2000) &&
+        data.sharedResume is bool &&
+        data.version is int && data.version >= 1 &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidMessage(data) {
+      return hasOnlyAllowedFields(['senderUid', 'senderName', 'body', 'idempotencyKey', 'createdAt']) &&
+        hasRequiredFields(['senderUid', 'senderName', 'body', 'idempotencyKey', 'createdAt']) &&
+        data.senderUid == request.auth.uid &&
+        validStringLength('senderName', 1, 120) &&
+        validStringLength('body', 1, 3000) &&
+        validStringLength('idempotencyKey', 4, 120) &&
+        data.createdAt is timestamp;
+    }
+
+    function isValidReport(data) {
+      return hasOnlyAllowedFields(['reporterUid', 'targetType', 'targetId', 'category', 'details', 'status', 'createdAt']) &&
+        hasRequiredFields(['reporterUid', 'targetType', 'targetId', 'category', 'details', 'status', 'createdAt']) &&
+        data.reporterUid == request.auth.uid &&
+        data.targetType in ['listing', 'organization', 'conversation', 'user'] &&
+        validStringLength('targetId', 1, 128) &&
+        data.category in ['fee_requested', 'misleading_stipend', 'harassment', 'spam', 'fake_company', 'other'] &&
+        validStringLength('details', 10, 1500) &&
+        data.status == 'open' &&
+        data.createdAt is timestamp;
+    }
+
+    // ===============================================================
+    // Collection Rules
+    // ===============================================================
+
+    // Private User Profiles (contains email PII -> strictly owner read only)
+    match /users/{userId} {
+      allow read: if isOwner(userId) || isStaff();
+      allow create: if isOwner(userId) &&
+        uidUnchanged() &&
+        isValidUser(request.resource.data) &&
+        request.resource.data.primaryRole in ['student', 'founder'] &&
+        request.resource.data.isSuspended == false;
+      allow update: if isOwner(userId) &&
+        uidNotModified() &&
+        isValidUser(request.resource.data) &&
+        areImmutableFieldsUnchanged(['uid', 'primaryRole', 'isSuspended', 'createdAt']);
+      allow delete: if false;
+    }
+
+    // Student Portfolios & Privacy Preferences
+    match /student_profiles/{userId} {
+      allow read: if isOwner(userId) || isStaff();
+      allow create: if isOwner(userId) &&
+        uidUnchanged() &&
+        isValidStudentProfile(request.resource.data);
+      allow update: if isOwner(userId) &&
+        uidNotModified() &&
+        isValidStudentProfile(request.resource.data) &&
+        areImmutableFieldsUnchanged(['uid']);
+      allow delete: if false;
+    }
+
+    // Organizations (Startups & Colleges)
+    match /organizations/{orgId} {
+      allow read: if isAuthenticated() && (
+        resource.data.verificationStatus == 'verified' ||
+        request.auth.uid in resource.data.memberUids ||
+        isStaff()
+      );
+      allow create: if isAuthenticated() &&
+        isValidOrganization(request.resource.data) &&
+        request.resource.data.ownerUid == request.auth.uid &&
+        request.auth.uid in request.resource.data.memberUids &&
+        request.resource.data.verificationStatus in ['unverified', 'pending'];
+      allow update: if isAuthenticated() &&
+        isValidOrganization(request.resource.data) &&
+        areImmutableFieldsUnchanged(['ownerUid', 'orgType', 'createdAt']) &&
+        (
+          (request.auth.uid == resource.data.ownerUid &&
+           request.resource.data.verificationStatus in ['unverified', 'pending', resource.data.verificationStatus]) ||
+          isStaff()
+        );
+      allow delete: if false;
+    }
+
+    // Internship Listings (only published readable by students; founders cannot self-publish)
+    match /listings/{listingId} {
+      allow read: if isAuthenticated() && (
+        resource.data.status == 'published' ||
+        resource.data.createdByUid == request.auth.uid ||
+        isStaff()
+      );
+      allow create: if isAuthenticated() &&
+        isValidListing(request.resource.data) &&
+        request.resource.data.createdByUid == request.auth.uid &&
+        request.resource.data.status in ['draft', 'pending_review'];
+      allow update: if isAuthenticated() &&
+        isValidListing(request.resource.data) &&
+        areImmutableFieldsUnchanged(['organizationId', 'createdByUid', 'createdAt']) &&
+        (
+          (resource.data.createdByUid == request.auth.uid &&
+           resource.data.status != 'suspended' &&
+           request.resource.data.status in ['draft', 'pending_review', 'paused', 'closed']) ||
+          isStaff()
+        );
+      allow delete: if false;
+    }
+
+    // Proof-First Applications & Shared Event Timeline
+    match /applications/{applicationId} {
+      allow read: if isAuthenticated() && (
+        resource.data.studentUid == request.auth.uid ||
+        request.auth.uid in resource.data.orgMemberUids ||
+        isStaff()
+      );
+      allow create: if isAuthenticated() &&
+        isValidApplication(request.resource.data) &&
+        request.resource.data.studentUid == request.auth.uid &&
+        request.resource.data.stage == 'applied' &&
+        request.resource.data.version == 1;
+      allow update: if isAuthenticated() &&
+        isValidApplication(request.resource.data) &&
+        areImmutableFieldsUnchanged(['listingId', 'organizationId', 'studentUid', 'proofTitle', 'proofUrl', 'promptAnswer', 'createdAt']) &&
+        request.resource.data.version == resource.data.version + 1 &&
+        (
+          (resource.data.studentUid == request.auth.uid &&
+           request.resource.data.stage in ['withdrawn', 'accepted', 'declined']) ||
+          (request.auth.uid in resource.data.orgMemberUids &&
+           request.resource.data.stage in ['shortlisted', 'interview', 'offer', 'closed'])
+        );
+      allow delete: if false;
+
+      match /events/{eventId} {
+        allow read: if isAuthenticated() &&
+          exists(/databases/$(database)/documents/applications/$(applicationId)) && (
+            get(/databases/$(database)/documents/applications/$(applicationId)).data.studentUid == request.auth.uid ||
+            request.auth.uid in get(/databases/$(database)/documents/applications/$(applicationId)).data.orgMemberUids ||
+            isStaff()
+          );
+        allow create: if isAuthenticated() &&
+          exists(/databases/$(database)/documents/applications/$(applicationId)) &&
+          hasOnlyAllowedFields(['actorUid', 'actorName', 'eventType', 'fromStage', 'toStage', 'candidateNote', 'createdAt']) &&
+          request.resource.data.actorUid == request.auth.uid &&
+          validStringLength('actorName', 1, 120) &&
+          validStringLength('eventType', 2, 60) &&
+          validStringLength('candidateNote', 1, 1000) &&
+          request.resource.data.createdAt is timestamp;
+        allow update, delete: if false;
+      }
+    }
+
+    // Participant-Only Messaging Threads
+    match /conversations/{conversationId} {
+      allow read: if isAuthenticated() && (
+        request.auth.uid in resource.data.participantUids || isStaff()
+      );
+      allow create: if isAuthenticated() &&
+        hasOnlyAllowedFields(['applicationId', 'organizationId', 'studentUid', 'participantUids', 'subject', 'isBlocked', 'lastMessageAt', 'createdAt']) &&
+        request.auth.uid in request.resource.data.participantUids &&
+        isValidList(request.resource.data.participantUids, 20) &&
+        validStringLength('subject', 1, 200) &&
+        request.resource.data.isBlocked == false &&
+        request.resource.data.createdAt is timestamp &&
+        request.resource.data.lastMessageAt is timestamp;
+      allow update: if isAuthenticated() &&
+        request.auth.uid in resource.data.participantUids &&
+        areImmutableFieldsUnchanged(['applicationId', 'organizationId', 'studentUid', 'participantUids', 'createdAt']);
+      allow delete: if false;
+
+      match /messages/{messageId} {
+        allow read: if isAuthenticated() &&
+          exists(/databases/$(database)/documents/conversations/$(conversationId)) &&
+          request.auth.uid in get(/databases/$(database)/documents/conversations/$(conversationId)).data.participantUids;
+        allow create: if isAuthenticated() &&
+          exists(/databases/$(database)/documents/conversations/$(conversationId)) &&
+          request.auth.uid in get(/databases/$(database)/documents/conversations/$(conversationId)).data.participantUids &&
+          get(/databases/$(database)/documents/conversations/$(conversationId)).data.isBlocked == false &&
+          isValidMessage(request.resource.data);
+        allow update, delete: if false;
+      }
+    }
+
+    // Student Saved Listings
+    match /saved_listings/{docId} {
+      allow read: if isDocOwner();
+      allow create: if isAuthenticated() &&
+        uidUnchanged() &&
+        hasOnlyAllowedFields(['uid', 'listingId', 'createdAt']) &&
+        validStringLength('listingId', 1, 128) &&
+        request.resource.data.createdAt is timestamp;
+      allow delete: if isDocOwner();
+      allow update: if false;
+    }
+
+    // Founder Office Hours & Student RSVPs
+    match /office_hours/{sessionId} {
+      allow read: if isAuthenticated();
+      allow create, update: if isAuthenticated() &&
+        request.resource.data.hostUid == request.auth.uid &&
+        validStringLength('title', 3, 140) &&
+        validStringLength('topic', 3, 500);
+      allow delete: if false;
+
+      match /rsvps/{userId} {
+        allow read: if isOwner(userId) || isStaff();
+        allow create, update: if isOwner(userId) &&
+          hasOnlyAllowedFields(['uid', 'question', 'createdAt']) &&
+          uidUnchanged() &&
+          validStringLength('question', 0, 400) &&
+          request.resource.data.createdAt is timestamp;
+        allow delete: if isOwner(userId);
+      }
+    }
+
+    // Moderation Reports
+    match /reports/{reportId} {
+      allow read: if isAuthenticated() && (resource.data.reporterUid == request.auth.uid || isStaff());
+      allow create: if isAuthenticated() && isValidReport(request.resource.data);
+      allow update: if isStaff();
+      allow delete: if false;
+    }
+
+    // Staff Roles & Audit Events (Zero client privilege escalation)
+    match /staff_roles/{userId} {
+      allow read: if isOwner(userId) || isStaff();
+      allow write: if false;
+    }
+
+    match /audit_events/{eventId} {
+      allow read: if isStaff();
+      allow write: if false;
+    }
+
+    // Default Deny Everything Else
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

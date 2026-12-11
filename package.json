@@ -1,0 +1,34 @@
+{
+  "name": "karyasprout",
+  "version": "1.0.0",
+  "private": true,
+  "description": "KaryaSprout - Proof-first Indian startup internship marketplace (Next.js multi-portal + Node.js microservices + Supabase PostgreSQL)",
+  "workspaces": [
+    "packages/*",
+    "services/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "db:migrate": "node scripts/run-migrations.mjs",
+    "db:clean": "node scripts/clean-db.mjs",
+    "staff:grant": "node scripts/grant-staff.mjs",
+    "dev:services": "concurrently -n GW,ID,LIST,HIRE,MSG,OPS -c cyan,green,yellow,magenta,blue,red \"npm run dev --workspace=services/api-gateway\" \"npm run dev --workspace=services/identity-service\" \"npm run dev --workspace=services/listings-service\" \"npm run dev --workspace=services/hiring-service\" \"npm run dev --workspace=services/messaging-service\" \"npm run dev --workspace=services/operations-service\"",
+    "dev:portals": "concurrently -n USER,ADMIN -c green,yellow \"npm run dev --workspace=apps/user-portal\" \"npm run dev --workspace=apps/admin-portal\"",
+    "dev": "concurrently -n GW,ID,LIST,HIRE,MSG,OPS,USER,ADMIN -c cyan,green,yellow,magenta,blue,red,bgGreen,bgBlue \"npm run dev --workspace=services/api-gateway\" \"npm run dev --workspace=services/identity-service\" \"npm run dev --workspace=services/listings-service\" \"npm run dev --workspace=services/hiring-service\" \"npm run dev --workspace=services/messaging-service\" \"npm run dev --workspace=services/operations-service\" \"npm run dev --workspace=apps/user-portal\" \"npm run dev --workspace=apps/admin-portal\"",
+    "start:services": "concurrently -n GW,ID,LIST,HIRE,MSG,OPS -c cyan,green,yellow,magenta,blue,red \"npm run start --workspace=services/api-gateway\" \"npm run start --workspace=services/identity-service\" \"npm run start --workspace=services/listings-service\" \"npm run start --workspace=services/hiring-service\" \"npm run start --workspace=services/messaging-service\" \"npm run start --workspace=services/operations-service\"",
+    "start:portals": "concurrently -n USER,ADMIN -c green,yellow \"npm run start --workspace=apps/user-portal\" \"npm run start --workspace=apps/admin-portal\"",
+    "start": "concurrently -n GW,ID,LIST,HIRE,MSG,OPS,USER,ADMIN -c cyan,green,yellow,magenta,blue,red,bgGreen,bgBlue \"npm run start --workspace=services/api-gateway\" \"npm run start --workspace=services/identity-service\" \"npm run start --workspace=services/listings-service\" \"npm run start --workspace=services/hiring-service\" \"npm run start --workspace=services/messaging-service\" \"npm run start --workspace=services/operations-service\" \"npm run start --workspace=apps/user-portal\" \"npm run start --workspace=apps/admin-portal\"",
+    "verify:e2e": "node scripts/verify-e2e.mjs",
+    "verify:firebase": "node scripts/verify-firebase-e2e.mjs",
+    "build:shared": "npm run build --workspace=packages/shared",
+    "build:services": "npm run build --workspace=services/identity-service && npm run build --workspace=services/listings-service && npm run build --workspace=services/hiring-service && npm run build --workspace=services/messaging-service && npm run build --workspace=services/operations-service && npm run build --workspace=services/api-gateway",
+    "build:portals": "npm run build --workspace=apps/user-portal && npm run build --workspace=apps/admin-portal",
+    "build": "npm run build:shared && npm run build:services && npm run build:portals"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2",
+    "tsx": "^4.19.3",
+    "typescript": "^5.7.3"
+  }
+}
+

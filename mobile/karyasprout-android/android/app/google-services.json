@@ -1,0 +1,48 @@
+{
+  "project_info": {
+    "project_number": "439495160905",
+    "project_id": "karyasprout",
+    "storage_bucket": "karyasprout.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:439495160905:android:a50859ebf8407d9c75bb98",
+        "android_client_info": {
+          "package_name": "in.karyasprout.app"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "439495160905-e9vk24vj0kk8p4gvadhc5g95cb7bvurl.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "in.karyasprout.app",
+            "certificate_hash": "83f020c2e0cc4af387d3d8ba7db4e6f0d7a62d5d"
+          }
+        },
+        {
+          "client_id": "439495160905-b8n7h8db9tpuir3u044dnqqdo7reds6p.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBe_3ybD3I5TUKofnWwa2XN49q7in9wEzs"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "439495160905-b8n7h8db9tpuir3u044dnqqdo7reds6p.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
+

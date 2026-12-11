@@ -1,0 +1,41 @@
+# Dependencies
+node_modules/
+.pnp/
+.pnp.js
+
+# Next.js & TypeScript build outputs
+.next/
+out/
+dist/
+build/
+*.tsbuildinfo
+
+# Environment & Secret Files (NEVER commit real env files)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.keystore
+*.jks
+*firebase-adminsdk*.json
+serviceAccountKey.json
+
+# Android / Gradle build artifacts & local SDK paths
+mobile/**/android/local.properties
+mobile/**/android/.gradle/
+mobile/**/android/build/
+mobile/**/android/app/build/
+mobile/**/android/captures/
+*.apk
+*.aab
+*.ap_
+
+# Logs & OS junk
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+.firebase/
+firebase-debug.log
+firestore-debug.log
