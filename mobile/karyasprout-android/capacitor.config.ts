@@ -9,7 +9,7 @@ import type { CapacitorConfig } from '@capacitor/cli';
  *   - Physical phone on same Wi-Fi: http://<your-PC-LAN-IP>:3000
  *   - Production: https://app.karyasprout.in
  */
-const appUrl = (process.env.KS_APP_URL || 'http://10.128.24.34:3000').replace(/\/$/, '');
+const appUrl = (process.env.KS_APP_URL || 'https://karyasprout-user.vercel.app').replace(/\/$/, '');
 const isHttp = appUrl.startsWith('http://');
 const appHost = new URL(appUrl).hostname;
 
