@@ -2207,6 +2207,10 @@ app.post(
 
 app.use(errorHandler);
 
-app.listen(ENV.IDENTITY_SERVICE_PORT, () => {
-  console.log(`[identity-service] running on http://localhost:${ENV.IDENTITY_SERVICE_PORT}`);
-});
+if (!process.env.VERCEL && process.env.KS_EMBEDDED !== '1') {
+  app.listen(ENV.IDENTITY_SERVICE_PORT, () => {
+    console.log(`[identity-service] running on http://localhost:${ENV.IDENTITY_SERVICE_PORT}`);
+  });
+}
+
+export default app;

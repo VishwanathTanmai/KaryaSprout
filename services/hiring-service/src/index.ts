@@ -2068,7 +2068,11 @@ app.get(
 
 app.use(errorHandler);
 
-app.listen(ENV.HIRING_SERVICE_PORT, () => {
-  console.log(`[hiring-service] running on http://localhost:${ENV.HIRING_SERVICE_PORT}`);
-});
+if (!process.env.VERCEL && process.env.KS_EMBEDDED !== '1') {
+  app.listen(ENV.HIRING_SERVICE_PORT, () => {
+    console.log(`[hiring-service] running on http://localhost:${ENV.HIRING_SERVICE_PORT}`);
+  });
+}
+
+export default app;
 

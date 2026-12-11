@@ -938,14 +938,18 @@ app.get(
 
 app.use(errorHandler);
 
-// Start internal zero-external-API automation scheduler (every 60s)
-setInterval(() => {
-  void runInternalAutomationSweep();
-}, 60_000);
+if (!process.env.VERCEL && process.env.KS_EMBEDDED !== '1') {
+  // Start internal zero-external-API automation scheduler (every 60s)
+  setInterval(() => {
+    void runInternalAutomationSweep();
+  }, 60_000);
 
-app.listen(ENV.OPERATIONS_SERVICE_PORT, () => {
-  console.log(`[operations-service] running on http://localhost:${ENV.OPERATIONS_SERVICE_PORT}`);
-  // Initial lightweight sweep 5 seconds after boot
-  setTimeout(() => void runInternalAutomationSweep(), 5000);
-});
+  app.listen(ENV.OPERATIONS_SERVICE_PORT, () => {
+    console.log(`[operations-service] running on http://localhost:${ENV.OPERATIONS_SERVICE_PORT}`);
+    // Initial lightweight sweep 5 seconds after boot
+    setTimeout(() => void runInternalAutomationSweep(), 5000);
+  });
+}
+
+export default app;
 

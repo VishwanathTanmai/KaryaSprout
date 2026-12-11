@@ -8,6 +8,11 @@
     "start": "node dist/index.js"
   },
   "dependencies": {
+    "@karyasprout/hiring-service": "1.0.0",
+    "@karyasprout/identity-service": "1.0.0",
+    "@karyasprout/listings-service": "1.0.0",
+    "@karyasprout/messaging-service": "1.0.0",
+    "@karyasprout/operations-service": "1.0.0",
     "@karyasprout/shared": "1.0.0",
     "cors": "^2.8.5",
     "express": "^5.0.1"

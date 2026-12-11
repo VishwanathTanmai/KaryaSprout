@@ -1010,7 +1010,11 @@ app.patch(
 
 app.use(errorHandler);
 
-app.listen(ENV.LISTINGS_SERVICE_PORT, () => {
-  console.log(`[listings-service] running on http://localhost:${ENV.LISTINGS_SERVICE_PORT}`);
-});
+if (!process.env.VERCEL && process.env.KS_EMBEDDED !== '1') {
+  app.listen(ENV.LISTINGS_SERVICE_PORT, () => {
+    console.log(`[listings-service] running on http://localhost:${ENV.LISTINGS_SERVICE_PORT}`);
+  });
+}
+
+export default app;
 

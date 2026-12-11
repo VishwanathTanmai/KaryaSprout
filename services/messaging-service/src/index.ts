@@ -1298,7 +1298,11 @@ app.post(
 
 app.use(errorHandler);
 
-app.listen(ENV.MESSAGING_SERVICE_PORT, () => {
-  console.log(`[messaging-service] running on http://localhost:${ENV.MESSAGING_SERVICE_PORT}`);
-});
+if (!process.env.VERCEL && process.env.KS_EMBEDDED !== '1') {
+  app.listen(ENV.MESSAGING_SERVICE_PORT, () => {
+    console.log(`[messaging-service] running on http://localhost:${ENV.MESSAGING_SERVICE_PORT}`);
+  });
+}
+
+export default app;
 
