@@ -72,14 +72,25 @@ export async function nativeGoogleIdToken(): Promise<string> {
   const cap = getCapacitor();
   if (!cap) throw new Error('Native app bridge unavailable.');
 
-  let result: any;
+  const opts = { skipNativeAuth: true, useCredentialManager: false };
   const plugin = cap.Plugins?.FirebaseAuthentication;
-  if (plugin?.signInWithGoogle) {
-    result = await plugin.signInWithGoogle({ skipNativeAuth: true });
-  } else if (cap.nativePromise) {
-    result = await cap.nativePromise('FirebaseAuthentication', 'signInWithGoogle', { skipNativeAuth: true });
-  } else {
+  const invoke = async (options: Record<string, unknown>) => {
+    if (plugin?.signInWithGoogle) {
+      return await plugin.signInWithGoogle(options);
+    }
+    if (cap.nativePromise) {
+      return await cap.nativePromise('FirebaseAuthentication', 'signInWithGoogle', options);
+    }
     throw new Error('Google Sign-In is not available in this app build.');
+  };
+
+  let result: any;
+  try {
+    result = await invoke(opts);
+  } catch (err: any) {
+    // Fallback to Credential Manager if legacy Play Services picker fails on a device
+    if (err?.message && /cancel/i.test(String(err.message))) throw err;
+    result = await invoke({ skipNativeAuth: true, useCredentialManager: true });
   }
 
   const idToken: string | undefined = result?.credential?.idToken;
