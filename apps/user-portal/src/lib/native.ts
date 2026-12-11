@@ -107,13 +107,7 @@ export function openInSystemBrowser(url: string, e?: { preventDefault: () => voi
   if (typeof window === 'undefined') return;
   if (!isNativeApp()) return;
   e?.preventDefault();
-  try {
-    const parsed = new URL(url);
-    const scheme = parsed.protocol.replace(':', '');
-    const intentUrl = `intent://${parsed.host}${parsed.pathname}${parsed.search}${parsed.hash}#Intent;scheme=${scheme};action=android.intent.action.VIEW;end`;
-    window.location.href = intentUrl;
-  } catch {
-    window.open(url, '_blank', 'noopener,noreferrer');
-  }
+  // MainActivity.shouldOverrideUrlLoading intercepts karyasprout-admin / :3001 and opens Chrome directly
+  window.location.href = url;
 }
 
