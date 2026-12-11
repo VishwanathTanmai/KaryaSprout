@@ -87,3 +87,22 @@ export async function nativeGoogleIdToken(): Promise<string> {
   return idToken;
 }
 
+/**
+ * Opens an external URL (such as the Founder/Admin Partner Portal) in the
+ * device's system browser (Chrome) when running inside the Android app,
+ * instead of loading it inside the candidate app WebView.
+ */
+export function openInSystemBrowser(url: string, e?: { preventDefault: () => void }): void {
+  if (typeof window === 'undefined') return;
+  if (!isNativeApp()) return;
+  e?.preventDefault();
+  try {
+    const parsed = new URL(url);
+    const scheme = parsed.protocol.replace(':', '');
+    const intentUrl = `intent://${parsed.host}${parsed.pathname}${parsed.search}${parsed.hash}#Intent;scheme=${scheme};action=android.intent.action.VIEW;end`;
+    window.location.href = intentUrl;
+  } catch {
+    window.open(url, '_blank', 'noopener,noreferrer');
+  }
+}
+

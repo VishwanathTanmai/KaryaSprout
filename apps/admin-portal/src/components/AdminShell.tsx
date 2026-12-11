@@ -27,6 +27,7 @@ import {
   Command,
   ArrowRight,
   X,
+  Menu,
 } from 'lucide-react';
 import { USER_PORTAL_URL, adminFetch, formatIST } from '@/lib/api';
 import { useAdminAuth } from './AdminAuthProvider';
@@ -86,6 +87,7 @@ export function AdminShell({
   >([]);
   const [cmdOpen, setCmdOpen] = React.useState(false);
   const [cmdQuery, setCmdQuery] = React.useState('');
+  const [mobileMenuOpen, setMobileMenuOpen] = React.useState(false);
 
   React.useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -155,9 +157,9 @@ export function AdminShell({
   });
 
   return (
-    <div className="min-h-screen bg-[#F8F6EF] flex flex-col md:flex-row">
-      {/* Persistent Operations Sidebar */}
-      <aside className="md:w-64 md:fixed md:inset-y-0 md:left-0 z-30 overflow-y-auto bg-[#1C2720] text-white p-5 flex flex-col justify-between">
+    <div className="min-h-[100dvh] bg-[var(--bg-ivory)] text-[var(--text-ink)] flex flex-col md:flex-row pb-[84px] md:pb-0">
+      {/* Persistent Operations Sidebar (Desktop) */}
+      <aside className="hidden md:flex md:w-64 md:fixed md:inset-y-0 md:left-0 z-30 overflow-y-auto bg-[#1C2720] text-white p-5 flex-col justify-between">
         <div>
           <Link href="/" className="group flex items-center gap-2.5 mb-7">
             <span className="ks-logo-3d w-9 h-9 rounded-xl bg-[#DDF792] text-[#1C2720] flex items-center justify-center">
@@ -241,15 +243,44 @@ export function AdminShell({
       </aside>
 
       {/* Main Content Area */}
-      <main className="flex-1 md:ml-64 flex flex-col min-h-screen relative overflow-x-clip">
+      <main className="flex-1 md:ml-64 flex flex-col min-h-[100dvh] relative overflow-x-clip">
         <Portal3DAmbientStage />
-        <header className="sticky top-0 z-20 ks-pill-nav border-x-0 border-t-0 px-4 sm:px-8 py-3.5 shadow-xs">
-          <div className="max-w-7xl mx-auto flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div className="min-w-0">
-              <h1 className="font-display text-2xl font-bold text-[#1C2720] truncate">{title}</h1>
-              {subtitle && <p className="text-sm text-[#1C2720]/70 truncate">{subtitle}</p>}
+        <header className="sticky top-0 z-20 ks-pill-nav border-x-0 border-t-0 px-3.5 sm:px-8 py-3 sm:py-3.5 pt-[max(0.75rem,env(safe-area-inset-top))] shadow-xs">
+          <div className="max-w-7xl mx-auto flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3">
+            <div className="flex items-center justify-between gap-2.5 min-w-0">
+              <div className="flex items-center gap-2.5 min-w-0">
+                <button
+                  type="button"
+                  onClick={() => setMobileMenuOpen(true)}
+                  aria-label="Open partner menu"
+                  className="md:hidden w-9 h-9 rounded-xl bg-[var(--surface-muted)] border border-[var(--border-subtle)] flex items-center justify-center text-[var(--text-ink)] shrink-0 active:scale-95 transition-transform"
+                >
+                  <Menu className="w-4 h-4" />
+                </button>
+                <div className="min-w-0">
+                  <h1 className="font-display text-lg sm:text-2xl font-bold text-[var(--text-ink)] truncate leading-tight">
+                    {title}
+                  </h1>
+                  {subtitle && (
+                    <p className="text-xs sm:text-sm text-[var(--text-muted)] truncate mt-0.5">{subtitle}</p>
+                  )}
+                </div>
+              </div>
+              <div className="flex sm:hidden items-center gap-1.5 shrink-0">
+                {onRefresh && (
+                  <button
+                    type="button"
+                    onClick={onRefresh}
+                    aria-label="Refresh"
+                    className="w-9 h-9 rounded-full bg-[var(--surface-muted)] border border-[var(--border-subtle)] flex items-center justify-center text-[var(--text-ink)]"
+                  >
+                    <RefreshCw className="w-3.5 h-3.5" />
+                  </button>
+                )}
+                <ThemeToggle />
+              </div>
             </div>
-            <div className="flex flex-wrap items-center gap-2.5 text-xs text-[#1C2720]/65 shrink-0">
+            <div className="hidden sm:flex flex-wrap items-center gap-2.5 text-xs text-[var(--text-muted)] shrink-0">
               <span className="hidden lg:inline-flex items-center gap-1.5">
                 <span className={`w-2 h-2 rounded-full ${realtimeConnected ? 'bg-[#164C39]' : 'bg-amber-500'}`} />
                 {realtimeConnected ? 'Live' : 'Synced'}
@@ -306,7 +337,7 @@ export function AdminShell({
           </div>
         </header>
 
-        <div key={pathname} className="ks-page-enter relative z-10 flex-1 max-w-7xl w-full mx-auto px-4 sm:px-8 py-6">
+        <div key={pathname} className="ks-page-enter relative z-10 flex-1 max-w-7xl w-full mx-auto px-3.5 sm:px-8 py-4 sm:py-6">
           {reminders.length > 0 && (
             <div className="mb-5 space-y-2">
               {reminders.map((rem) => {
@@ -409,6 +440,142 @@ export function AdminShell({
           </div>
         </div>
       )}
+
+      {/* Mobile Slide-Over Partner Drawer */}
+      {mobileMenuOpen && (
+        <div
+          onClick={() => setMobileMenuOpen(false)}
+          className="md:hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="w-[285px] max-w-[85vw] h-[100dvh] bg-[#1C2720] text-white p-4 pt-[max(1rem,env(safe-area-inset-top))] pb-[max(1rem,env(safe-area-inset-bottom))] flex flex-col justify-between overflow-y-auto shadow-2xl"
+          >
+            <div>
+              <div className="flex items-center justify-between gap-2 mb-5">
+                <Link href="/" onClick={() => setMobileMenuOpen(false)} className="flex items-center gap-2">
+                  <span className="w-8 h-8 rounded-xl bg-[#DDF792] text-[#1C2720] flex items-center justify-center">
+                    <Sprout className="w-4 h-4" />
+                  </span>
+                  <span className="font-display font-bold text-base lowercase">karyasprout</span>
+                </Link>
+                <button
+                  type="button"
+                  onClick={() => setMobileMenuOpen(false)}
+                  aria-label="Close menu"
+                  className="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center text-white"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              </div>
+
+              <div className="space-y-4">
+                {navGroups.map((grp) => (
+                  <div key={grp.label}>
+                    <div className="text-[10px] font-bold uppercase tracking-widest text-white/45 px-3 mb-1.5">
+                      {grp.label}
+                    </div>
+                    <nav className="space-y-1">
+                      {grp.items.map((item) => {
+                        const Icon = item.icon;
+                        const active = pathname === item.href || pathname.startsWith(`${item.href}/`);
+                        return (
+                          <Link
+                            key={item.href}
+                            href={item.href}
+                            onClick={() => setMobileMenuOpen(false)}
+                            className={`flex items-center gap-3 px-3 min-h-[42px] rounded-2xl text-sm font-medium ${
+                              active
+                                ? 'bg-[#DDF792] text-[#1C2720] font-semibold'
+                                : 'text-white/85 hover:bg-white/10'
+                            }`}
+                          >
+                            <Icon className="w-4 h-4 shrink-0" />
+                            <span className="truncate">{item.label}</span>
+                          </Link>
+                        );
+                      })}
+                    </nav>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="space-y-2.5 pt-4 mt-4 border-t border-white/10">
+              <a
+                href={USER_PORTAL_URL}
+                target="_blank"
+                rel="noreferrer"
+                onClick={() => setMobileMenuOpen(false)}
+                className="flex items-center justify-between px-3 py-2.5 rounded-xl bg-white/10 text-xs font-medium text-[#DDF792]"
+              >
+                <span>Public &amp; Student Portal</span>
+                <ExternalLink className="w-3.5 h-3.5" />
+              </a>
+              {actor && (
+                <div className="flex items-center justify-between gap-2 px-1">
+                  <div className="min-w-0">
+                    <div className="text-xs font-semibold truncate">{actor.fullName}</div>
+                    <div className="text-[10px] text-white/60 capitalize">{actor.primaryRole.replace('_', ' ')}</div>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setMobileMenuOpen(false);
+                      logout();
+                      router.push('/');
+                    }}
+                    className="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center text-white"
+                    aria-label="Sign out"
+                  >
+                    <LogOut className="w-4 h-4" />
+                  </button>
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Mobile Bottom Navigation Bar */}
+      <nav
+        aria-label="Partner mobile navigation"
+        className="md:hidden fixed bottom-0 inset-x-0 z-30 bg-[var(--surface-card)]/95 backdrop-blur-xl border-t border-[var(--border-subtle)] grid grid-cols-5 px-1.5 pt-1.5 pb-[max(0.45rem,env(safe-area-inset-bottom))] shadow-[0_-8px_24px_rgba(0,0,0,0.08)]"
+      >
+        {(hasCampusOrg && !hasFounderOrg
+          ? [
+              { href: '/campus', label: 'Campus', icon: GraduationCap },
+              { href: '/posts', label: 'Posts', icon: Flame },
+              { href: '/founder/office-hours', label: 'Hours', icon: CalendarClock },
+              { href: '/leaderboard', label: 'Board', icon: Trophy },
+              { href: '/profile', label: 'Profile', icon: UserIcon },
+            ]
+          : [
+              { href: '/founder/pipeline', label: 'Pipeline', icon: Users },
+              { href: '/posts', label: 'Posts', icon: Flame },
+              { href: '/founder/roles', label: 'Roles', icon: Briefcase },
+              { href: '/founder/slots', label: 'Slots', icon: BarChart3 },
+              { href: '/profile', label: 'Profile', icon: UserIcon },
+            ]
+        ).map((item) => {
+          const Icon = item.icon;
+          const active = pathname === item.href || pathname.startsWith(`${item.href}/`);
+          return (
+            <Link
+              key={item.href}
+              href={item.href}
+              className={`flex flex-col items-center justify-center min-h-[50px] rounded-xl text-[10px] font-bold gap-0.5 transition-colors ${
+                active
+                  ? 'text-[#164C39] dark:text-[#DDF792] bg-[#DDF792]/35 dark:bg-[#164C39]/55'
+                  : 'text-[var(--text-muted)]'
+              }`}
+            >
+              <Icon className="w-[18px] h-[18px]" />
+              <span className="truncate max-w-full px-0.5">{item.label}</span>
+            </Link>
+          );
+        })}
+      </nav>
     </div>
   );
 }

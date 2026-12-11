@@ -24,6 +24,7 @@ import {
   Award,
 } from 'lucide-react';
 import { apiFetch, formatINR, formatIST, ADMIN_PORTAL_URL } from '@/lib/api';
+import { openInSystemBrowser } from '@/lib/native';
 import { useAuth } from '@/components/AuthProvider';
 import { StatusBadge, SkeletonList, RetryState } from '@/components/UiPrimitives';
 import { ResumeScoreWidget } from '@/components/ResumeScoreWidget';
@@ -258,6 +259,7 @@ export default function HomePage() {
               href={ADMIN_PORTAL_URL}
               target="_blank"
               rel="noreferrer"
+              onClick={(e) => openInSystemBrowser(ADMIN_PORTAL_URL, e)}
               className="inline-flex items-center gap-1 hover:text-[var(--text-ink)]"
             >
               Founders & Colleges <ExternalLink className="w-3 h-3" />
@@ -334,6 +336,7 @@ export default function HomePage() {
                   href={ADMIN_PORTAL_URL}
                   target="_blank"
                   rel="noreferrer"
+                  onClick={(e) => openInSystemBrowser(ADMIN_PORTAL_URL, e)}
                   className="inline-flex w-full max-w-[260px] sm:max-w-none sm:w-auto items-center justify-center gap-1.5 px-5 sm:px-6 min-h-[44px] sm:min-h-[48px] rounded-full text-xs sm:text-sm font-bold ks-hero-chip-dark hover:bg-white/15 transition-all"
                 >
                   <span>Hire as startup or college</span>
@@ -818,7 +821,13 @@ export default function HomePage() {
                 >
                   {actor ? 'Open My Builder Profile' : 'Create Builder Profile'}
                 </button>
-                <a href={ADMIN_PORTAL_URL} target="_blank" rel="noreferrer" className="ks-btn-secondary text-xs">
+                <a
+                  href={ADMIN_PORTAL_URL}
+                  target="_blank"
+                  rel="noreferrer"
+                  onClick={(e) => openInSystemBrowser(ADMIN_PORTAL_URL, e)}
+                  className="ks-btn-secondary text-xs"
+                >
                   Register Startup &amp; Post Role →
                 </a>
               </div>
@@ -884,7 +893,13 @@ export default function HomePage() {
                 Register with your company email, website, and LinkedIn. Review proof-first applicants with private team notes &amp; live chat.
               </p>
             </div>
-            <a href={ADMIN_PORTAL_URL} target="_blank" rel="noreferrer" className="ks-btn-lime self-start sm:self-stretch sm:w-full px-5 text-xs">
+            <a
+              href={ADMIN_PORTAL_URL}
+              target="_blank"
+              rel="noreferrer"
+              onClick={(e) => openInSystemBrowser(ADMIN_PORTAL_URL, e)}
+              className="ks-btn-lime self-start sm:self-stretch sm:w-full px-5 text-xs"
+            >
               Open Founder Portal
             </a>
           </div>
@@ -899,7 +914,13 @@ export default function HomePage() {
                 Verify your institute domain, create student cohort invite codes, and monitor consented startup placement outcomes.
               </p>
             </div>
-            <a href={ADMIN_PORTAL_URL} target="_blank" rel="noreferrer" className="ks-btn-secondary self-start sm:self-stretch sm:w-full px-5 text-xs">
+            <a
+              href={ADMIN_PORTAL_URL}
+              target="_blank"
+              rel="noreferrer"
+              onClick={(e) => openInSystemBrowser(ADMIN_PORTAL_URL, e)}
+              className="ks-btn-secondary self-start sm:self-stretch sm:w-full px-5 text-xs"
+            >
               Open College Portal
             </a>
           </div>

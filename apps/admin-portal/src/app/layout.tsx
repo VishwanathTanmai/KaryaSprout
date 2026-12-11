@@ -1,8 +1,16 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import './globals.css';
 import { AdminAuthProvider } from '@/components/AdminAuthProvider';
 import { CookieConsentBanner } from '@/components/CookieConsentBanner';
 import { LiquidSplashScreen } from '@/components/LiquidSplashScreen';
+
+export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  maximumScale: 5,
+  viewportFit: 'cover',
+  themeColor: '#07120D',
+};
 
 export const metadata: Metadata = {
   title: 'KaryaSprout — Founder & Campus Partner Portal',

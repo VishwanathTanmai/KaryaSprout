@@ -298,8 +298,8 @@ export default function AdminPortalEntryPage() {
   return (
     <div className="min-h-screen bg-[var(--bg-ivory)] text-[var(--text-ink)] flex flex-col overflow-x-hidden">
       {/* TryEngage-Inspired Floating Pill Header */}
-      <div className="sticky top-3 z-40 px-4 sm:px-6">
-        <header className="max-w-6xl mx-auto ks-pill-nav rounded-full px-4 sm:px-5 h-14 flex items-center justify-between gap-3 shadow-sm">
+      <div className="sticky top-[max(0.5rem,env(safe-area-inset-top))] sm:top-3 z-40 px-3 sm:px-6">
+        <header className="max-w-6xl mx-auto ks-pill-nav rounded-full px-3 sm:px-5 h-12 sm:h-14 flex items-center justify-between gap-2 sm:gap-3 shadow-sm">
           <div className="flex items-center gap-2.5 min-w-0">
             <span className="w-8 h-8 rounded-full bg-[#164C39] text-[#DDF792] flex items-center justify-center shrink-0">
               <Sprout className="w-4 h-4" />
@@ -419,8 +419,8 @@ export default function AdminPortalEntryPage() {
       />
 
       {/* Dark Cinematic Scenic Banner Header with Multi-Plane 3D Parallax Diorama */}
-      <div id="partner-hero" className="max-w-6xl mx-auto px-4 sm:px-8 pt-6 w-full ks-3d-stage">
-        <Hero3DParallax className="px-6 sm:px-10 py-10 sm:py-14 text-center">
+      <div id="partner-hero" className="max-w-6xl mx-auto px-3 sm:px-8 pt-4 sm:pt-6 w-full ks-3d-stage">
+        <Hero3DParallax className="px-4 sm:px-10 py-8 sm:py-14 text-center">
           {/* Floating 3D Levitating Partner Chips (Wide Desktop Only — Zero Text Overlap) */}
           <div className="hidden xl:flex items-center gap-2 ks-hero-chip-dark ks-3d-float-slow rounded-2xl px-3.5 py-2 absolute left-6 bottom-6 text-left">
             <AnimatedAvatar3D name="Meera Founder" gender="female" motion="wave" size="xs" showBubble={false} />
@@ -438,14 +438,14 @@ export default function AdminPortalEntryPage() {
             </div>
           </div>
 
-          <div className="relative z-10 max-w-xl mx-auto space-y-3">
-            <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full ks-hero-chip-dark text-[#DDF792] text-[11px] font-extrabold tracking-wide">
+          <div className="relative z-10 max-w-xl mx-auto space-y-2.5 sm:space-y-3">
+            <span className="inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-1 rounded-full ks-hero-chip-dark text-[#DDF792] text-[10px] sm:text-[11px] font-extrabold tracking-wide max-w-full">
               UNIFIED PARTNER CONSOLE · STARTUPS &amp; COLLEGES
             </span>
-            <h1 className="font-display ks-wordmark-3d text-4xl sm:text-6xl font-black tracking-tighter lowercase text-white">
+            <h1 className="font-display ks-wordmark-3d text-[30px] sm:text-6xl font-black tracking-tighter lowercase text-white leading-[1.02] break-words">
               karyasprout partners
             </h1>
-            <p className="text-sm sm:text-base font-bold text-white/95 leading-relaxed">
+            <p className="text-xs sm:text-base font-bold text-white/95 leading-relaxed">
               Hire builders with proof of work, host live founder office hours, and run automated pipelines from one calm 3D console.
             </p>
           </div>
@@ -466,18 +466,18 @@ export default function AdminPortalEntryPage() {
         </div>
       </div>
 
-      <main id="partner-auth" className="max-w-6xl mx-auto px-4 sm:px-8 py-8 flex-1 w-full">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <main id="partner-auth" className="max-w-6xl mx-auto px-3.5 sm:px-8 py-6 sm:py-8 flex-1 w-full">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-start">
           {/* Left Column: Startup & College Value Prop */}
-          <div className="lg:col-span-6 space-y-6 min-w-0">
+          <div className="lg:col-span-6 space-y-5 sm:space-y-6 min-w-0">
             <div>
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#DDF792] text-[#1C2720] text-[11px] font-bold">
-                UNIFIED OPERATIONS CONSOLE · STARTUPS & COLLEGES
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full ks-badge-lime text-[10px] sm:text-[11px] font-bold">
+                UNIFIED OPERATIONS CONSOLE · STARTUPS &amp; COLLEGES
               </span>
-              <h1 className="font-display text-3xl sm:text-4xl font-bold text-[#1C2720] mt-3 leading-tight break-words">
+              <h1 className="font-display text-2xl sm:text-4xl font-bold text-[var(--text-ink)] mt-3 leading-tight break-words">
                 Hire builders who ship. Manage roles, office hours, and campus cohorts in one console.
               </h1>
-              <p className="text-sm text-[#1C2720]/70 mt-2 leading-relaxed">
+              <p className="text-xs sm:text-sm text-[var(--text-muted)] mt-2 leading-relaxed">
                 Register your company or college with your official email, website, LinkedIn profile, and poster bio. We send a verification link to your inbox and run an instant automated background check.
               </p>
             </div>
@@ -528,7 +528,7 @@ export default function AdminPortalEntryPage() {
           {/* Right Column: Detailed Company / College Registration & Auth Card with Rotating Light Beam */}
           <Reveal3D delay={120} className="lg:col-span-6 min-w-0">
             <div className="ks-beam-wrap shadow-[0_24px_65px_rgba(22,76,57,0.14)] dark:shadow-[0_24px_75px_rgba(0,0,0,0.55)]">
-              <div className="ks-card rounded-[24px] p-6 space-y-4 overflow-hidden min-w-0">
+              <div className="ks-card rounded-[20px] sm:rounded-[24px] p-4 sm:p-6 space-y-4 overflow-hidden min-w-0">
             {error && (
               <div className="p-3 rounded-xl bg-[#A6412C]/10 border border-[#A6412C]/25 text-xs text-[#A6412C] break-words">
                 {error}
@@ -840,12 +840,12 @@ export default function AdminPortalEntryPage() {
       </main>
 
       {/* Detailed Partner Capabilities Showcase */}
-      <section id="partner-features" className="max-w-6xl mx-auto px-4 sm:px-8 py-14 w-full">
-        <Reveal3D className="max-w-3xl space-y-3 mb-10">
-          <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full ks-badge-lime text-[11px] font-extrabold uppercase tracking-wider">
-            <Sparkles className="w-3.5 h-3.5" /> Built For Modern Startup &amp; Campus Hiring
+      <section id="partner-features" className="max-w-6xl mx-auto px-3.5 sm:px-8 py-9 sm:py-14 w-full">
+        <Reveal3D className="max-w-3xl space-y-2.5 sm:space-y-3 mb-7 sm:mb-10">
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full ks-badge-lime text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wider">
+            <Sparkles className="w-3.5 h-3.5 shrink-0" /> Built For Modern Startup &amp; Campus Hiring
           </span>
-          <h2 className="font-display text-3xl sm:text-4xl font-bold text-[var(--text-ink)] tracking-tight leading-tight">
+          <h2 className="font-display text-2xl sm:text-4xl font-bold text-[var(--text-ink)] tracking-tight leading-tight">
             Everything your team needs from first discovery to digitally signed offer.
           </h2>
           <p className="text-sm sm:text-base text-[var(--text-muted)] leading-relaxed">
@@ -898,9 +898,9 @@ export default function AdminPortalEntryPage() {
       {/* Startups vs. Colleges Detailed Partner Tracks */}
       <section
         id="partner-tracks"
-        className="w-full py-14 border-y border-[var(--border-subtle)] bg-[var(--surface-muted)]/45"
+        className="w-full py-9 sm:py-14 border-y border-[var(--border-subtle)] bg-[var(--surface-muted)]/45"
       >
-        <div className="max-w-6xl mx-auto px-4 sm:px-8 space-y-8">
+        <div className="max-w-6xl mx-auto px-3.5 sm:px-8 space-y-6 sm:space-y-8">
           <Reveal3D className="flex flex-col md:flex-row md:items-end justify-between gap-4">
             <div className="max-w-2xl space-y-2">
               <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full ks-badge-lime text-[11px] font-extrabold uppercase tracking-wider">
@@ -1053,7 +1053,7 @@ export default function AdminPortalEntryPage() {
       </section>
 
       {/* 4-Step Partner Hiring Workflow */}
-      <section id="partner-workflow" className="max-w-6xl mx-auto px-4 sm:px-8 py-14 w-full">
+      <section id="partner-workflow" className="max-w-6xl mx-auto px-3.5 sm:px-8 py-9 sm:py-14 w-full">
         <Reveal3D className="text-center max-w-2xl mx-auto space-y-2.5 mb-10">
           <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full ks-badge-lime text-[11px] font-extrabold uppercase tracking-wider">
             How Partner Hiring Works
@@ -1130,36 +1130,36 @@ export default function AdminPortalEntryPage() {
 
         {/* Closing Partner Banner */}
         <Reveal3D>
-          <div className="rounded-3xl bg-[#0F241B] text-white p-7 sm:p-10 border border-[#DDF792]/25 shadow-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+          <div className="rounded-3xl bg-[#0F241B] text-white p-5 sm:p-10 border border-[#DDF792]/25 shadow-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-5 sm:gap-6">
             <div className="space-y-2 max-w-xl">
-              <div className="text-[11px] font-extrabold uppercase tracking-widest text-[#DDF792]">
+              <div className="text-[10px] sm:text-[11px] font-extrabold uppercase tracking-widest text-[#DDF792]">
                 Start Hiring Today · Free Unlimited Access
               </div>
-              <h3 className="font-display text-2xl sm:text-3xl font-bold tracking-tight">
+              <h3 className="font-display text-xl sm:text-3xl font-bold tracking-tight">
                 Ready to meet verified builders who ship?
               </h3>
               <p className="text-xs sm:text-sm text-white/80 leading-relaxed">
                 Register your startup or college in under two minutes, get automatically verified, and publish your first role or campus cohort right away.
               </p>
             </div>
-            <div className="flex flex-wrap items-center gap-3 shrink-0">
+            <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 shrink-0">
               <button
                 type="button"
                 onClick={() => {
                   if (actor) routeByRole(actor);
                   else document.getElementById('partner-auth')?.scrollIntoView({ behavior: 'smooth' });
                 }}
-                className="ks-btn-lime text-xs sm:text-sm px-5 py-3"
+                className="ks-btn-lime text-xs sm:text-sm px-5 py-2.5 sm:py-3"
               >
-                {actor ? 'Open Partner Console' : 'Register Organization'} <ArrowRight className="w-4 h-4" />
+                {actor ? 'Open Partner Console' : 'Register Organization'} <ArrowRight className="w-4 h-4 shrink-0" />
               </button>
               <a
                 href={USER_PORTAL_URL}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-1.5 px-4 py-3 rounded-full border border-white/25 text-xs font-bold text-white hover:bg-white/10 transition-colors"
+                className="inline-flex items-center gap-1.5 px-4 py-2.5 sm:py-3 rounded-full border border-white/25 text-xs font-bold text-white hover:bg-white/10 transition-colors"
               >
-                Explore Candidate Portal <ExternalLink className="w-3.5 h-3.5" />
+                Candidate Portal <ExternalLink className="w-3.5 h-3.5 shrink-0" />
               </a>
             </div>
           </div>

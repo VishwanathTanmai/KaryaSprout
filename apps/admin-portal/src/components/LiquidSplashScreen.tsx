@@ -77,7 +77,7 @@ export function LiquidSplashScreen({
     <div
       role="status"
       aria-label="Loading KaryaSprout Partners"
-      className={`fixed inset-0 z-[100] flex flex-col items-center justify-center overflow-hidden select-none transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+      className={`fixed inset-0 h-[100dvh] z-[100] flex flex-col items-center justify-center overflow-hidden select-none px-4 pt-[max(1rem,env(safe-area-inset-top))] pb-[max(1rem,env(safe-area-inset-bottom))] transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
         phase === 'exiting' ? '-translate-y-[106%] opacity-90' : 'translate-y-0 opacity-100'
       }`}
       style={{
@@ -97,20 +97,20 @@ export function LiquidSplashScreen({
           setPhase('exiting');
           setTimeout(() => setPhase('hidden'), 520);
         }}
-        className="absolute top-6 right-6 z-20 inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-xs font-bold text-white/85 backdrop-blur-md transition-all"
+        className="absolute top-[max(1rem,env(safe-area-inset-top))] right-4 sm:top-6 sm:right-6 z-20 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-xs font-bold text-white/85 backdrop-blur-md transition-all"
       >
         Skip Intro <ArrowRight className="w-3.5 h-3.5" />
       </button>
 
-      <div className="relative z-10 flex flex-col items-center text-center px-6 max-w-2xl">
-        <div className="mb-5 inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-[#DDF792]/30 text-[#DDF792] text-[11px] font-bold tracking-wider uppercase backdrop-blur-md ks-modal-pop">
-          <Sparkles className="w-3.5 h-3.5" />
+      <div className="relative z-10 flex flex-col items-center text-center px-3 sm:px-6 max-w-2xl w-full">
+        <div className="mb-3 sm:mb-5 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-[#DDF792]/30 text-[#DDF792] text-[10px] sm:text-[11px] font-bold tracking-wider uppercase backdrop-blur-md ks-modal-pop">
+          <Sparkles className="w-3.5 h-3.5 shrink-0" />
           <span>{portalLabel}</span>
         </div>
 
-        <div className="relative w-36 h-36 flex items-center justify-center mb-5">
+        <div className="relative w-28 h-28 sm:w-36 sm:h-36 flex items-center justify-center mb-3.5 sm:mb-5">
           <div aria-hidden="true" className="absolute inset-0 rounded-[36px] bg-[#DDF792]/25 blur-2xl animate-pulse" />
-          <svg viewBox="0 0 160 160" className="w-36 h-36 overflow-visible drop-shadow-[0_20px_40px_rgba(0,0,0,0.55)]">
+          <svg viewBox="0 0 160 160" className="w-28 h-28 sm:w-36 sm:h-36 overflow-visible drop-shadow-[0_20px_40px_rgba(0,0,0,0.55)]">
             <defs>
               <filter id="ksLiquidGooAdmin">
                 <feGaussianBlur in="SourceGraphic" stdDeviation="5" result="blur" />

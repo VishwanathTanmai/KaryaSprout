@@ -1,5 +1,22 @@
-export const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000';
-export const USER_PORTAL_URL = process.env.NEXT_PUBLIC_USER_PORTAL_URL || 'http://localhost:3000';
+const LOCAL_HOSTS = new Set(['localhost', '127.0.0.1', '[::1]']);
+
+function resolveRuntimeUrl(rawUrl: string): string {
+  if (typeof window === 'undefined') return rawUrl;
+  try {
+    const target = new URL(rawUrl);
+    const pageHost = window.location.hostname;
+    if (LOCAL_HOSTS.has(target.hostname) && pageHost && !LOCAL_HOSTS.has(pageHost)) {
+      target.hostname = pageHost;
+      return target.toString().replace(/\/$/, '');
+    }
+  } catch {
+    // ignore malformed URLs
+  }
+  return rawUrl;
+}
+
+export const API_URL = resolveRuntimeUrl(process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000');
+export const USER_PORTAL_URL = resolveRuntimeUrl(process.env.NEXT_PUBLIC_USER_PORTAL_URL || 'http://localhost:3000');
 
 export function getAdminToken(): string | null {
   if (typeof window === 'undefined') return null;

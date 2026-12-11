@@ -4,6 +4,7 @@ import React from 'react';
 import Link from 'next/link';
 import { Sprout, Cookie, ShieldCheck, Droplets } from 'lucide-react';
 import { ADMIN_PORTAL_URL } from '@/lib/api';
+import { openInSystemBrowser } from '@/lib/native';
 
 export function SiteFooter() {
   const openCookieSettings = () => {
@@ -61,6 +62,7 @@ export function SiteFooter() {
             href={ADMIN_PORTAL_URL}
             target="_blank"
             rel="noreferrer"
+            onClick={(e) => openInSystemBrowser(ADMIN_PORTAL_URL, e)}
             className="hover:text-[var(--text-ink)] hover:underline"
           >
             Founder &amp; Partner Portal
