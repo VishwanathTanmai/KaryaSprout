@@ -306,43 +306,43 @@ export default function HomePage() {
                 </div>
               </div>
 
-              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full ks-hero-chip-dark text-[11px] font-bold tracking-wide text-[#DDF792] shadow-xs">
+              <div className="inline-flex flex-wrap items-center justify-center gap-1.5 px-3 sm:px-4 py-1.5 rounded-full ks-hero-chip-dark text-[10px] sm:text-[11px] font-bold tracking-wide text-[#DDF792] shadow-xs max-w-full">
                 <Sparkles className="w-3.5 h-3.5 shrink-0" />
-                <span>Hand off the portal chaos. Lead with what you built.</span>
+                <span className="leading-snug">Hand off the portal chaos. Lead with what you built.</span>
               </div>
 
               {/* Oversized Lowercase Wordmark with Subtle 3D Extrude Depth */}
-              <h1 className="font-display ks-wordmark-3d text-[42px] sm:text-7xl lg:text-[90px] font-black tracking-tighter lowercase leading-[0.95] text-white">
+              <h1 className="font-display ks-wordmark-3d text-[38px] sm:text-7xl lg:text-[90px] font-black tracking-tighter lowercase leading-[0.95] text-white break-words">
                 karyasprout
               </h1>
 
-              <p className="text-sm sm:text-xl text-white/95 max-w-2xl mx-auto leading-relaxed font-bold">
+              <p className="text-[13px] sm:text-xl text-white/95 max-w-2xl mx-auto leading-relaxed font-semibold sm:font-bold px-1">
                 Show what you can build. Meet the Indian startup founders building next. Apply to audited internships &amp; startup jobs with your resume score, portfolio, and direct founder inbox.
               </p>
 
-              {/* Pill-Shaped CTAs */}
-              <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-2.5 sm:gap-3 pt-1">
+              {/* Pill-Shaped CTAs — clean compact mobile sizing */}
+              <div className="flex flex-col sm:flex-row items-center justify-center gap-2.5 sm:gap-3 pt-1">
                 <button
                   type="button"
                   onClick={() => handleBuilderAction('/student/discover')}
-                  className="ks-btn-lime w-full sm:w-auto px-6 sm:px-7 min-h-[46px] sm:min-h-[48px] text-sm shadow-lg"
+                  className="ks-btn-lime w-full max-w-[260px] sm:max-w-none sm:w-auto px-5 sm:px-7 !min-h-[44px] sm:!min-h-[48px] text-xs sm:text-sm shadow-lg"
                 >
-                  {actor ? 'Open Builder Workspace' : 'Start free as a builder'}
-                  <ArrowRight className="w-4 h-4" />
+                  <span>{actor ? 'Open Builder Workspace' : 'Start free as a builder'}</span>
+                  <ArrowRight className="w-4 h-4 shrink-0" />
                 </button>
                 <a
                   href={ADMIN_PORTAL_URL}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex w-full sm:w-auto items-center justify-center gap-2 px-5 sm:px-6 min-h-[46px] sm:min-h-[48px] rounded-full text-sm font-bold ks-hero-chip-dark hover:bg-white/15 transition-all"
+                  className="inline-flex w-full max-w-[260px] sm:max-w-none sm:w-auto items-center justify-center gap-1.5 px-5 sm:px-6 min-h-[44px] sm:min-h-[48px] rounded-full text-xs sm:text-sm font-bold ks-hero-chip-dark hover:bg-white/15 transition-all"
                 >
-                  Hire as a startup or college
-                  <ExternalLink className="w-4 h-4" />
+                  <span>Hire as startup or college</span>
+                  <ExternalLink className="w-3.5 h-3.5 shrink-0" />
                 </a>
               </div>
 
               {/* Calm Trust Micro-Metrics */}
-              <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs font-bold text-[#DDF792] pt-1">
+              <div className="flex flex-wrap items-center justify-center gap-x-4 sm:gap-x-6 gap-y-1.5 text-[11px] sm:text-xs font-bold text-[#DDF792] pt-1">
                 <span>✓ ₹0 forever for candidates</span>
                 <span>✓ 100% stipend &amp; domain audited</span>
                 <span>✓ Live &lt;2s founder timeline</span>
@@ -376,28 +376,28 @@ export default function HomePage() {
       </div>
 
       {/* Meet Your Calm Hiring Crew (TryEngage-style 3D Animated Mascot Flip Cards) */}
-      <section id="features" className="max-w-6xl mx-auto px-4 sm:px-8 py-14 ks-3d-stage">
+      <section id="features" className="max-w-6xl mx-auto px-3.5 sm:px-8 py-9 sm:py-14 ks-3d-stage">
         <Reveal3D>
-          <div className="text-center max-w-2xl mx-auto mb-10 space-y-2">
-            <div className="text-xs font-bold uppercase tracking-widest text-[#164C39] dark:text-[#DDF792]">
-              Designed for calm, high-signal hiring · Hover any card to flip in 3D
+          <div className="text-center max-w-2xl mx-auto mb-7 sm:mb-10 space-y-2">
+            <div className="text-[11px] sm:text-xs font-bold uppercase tracking-widest text-[#164C39] dark:text-[#DDF792]">
+              Designed for calm, high-signal hiring
             </div>
-            <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-tight">
+            <h2 className="font-display text-2xl sm:text-4xl font-bold tracking-tight">
               Four quiet tools that do the heavy lifting—while you keep the final say.
             </h2>
           </div>
         </Reveal3D>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
           {CREW_HELPERS.map((c, idx) => {
             const Icon = c.icon;
             return (
-              <Reveal3D key={c.name} delay={idx * 80} className="h-[290px]">
+              <Reveal3D key={c.name} delay={idx * 80} className="h-[245px] sm:h-[290px]">
                 <div className="ks-flip-scene h-full">
                   <div className="ks-flip-card">
                     {/* Front Face: 3D Animated Mascot + Role */}
                     <div
-                      className={`ks-flip-face h-full rounded-[26px] p-6 border flex flex-col justify-between shadow-sm ${c.tint}`}
+                      className={`ks-flip-face h-full rounded-[22px] sm:rounded-[26px] p-4 sm:p-6 border flex flex-col justify-between shadow-sm ${c.tint}`}
                     >
                       <div className="flex items-center justify-between gap-2">
                         <div className={`w-10 h-10 rounded-2xl flex items-center justify-center shadow-md ${c.iconBg}`}>
@@ -459,8 +459,8 @@ export default function HomePage() {
       </section>
 
       {/* Live Real-Time 50 3D Avatars Playground */}
-      <section id="avatars-studio" className="max-w-6xl mx-auto px-4 sm:px-8 py-12 border-t border-[var(--border-subtle)]">
-        <div className="ks-card p-6 sm:p-8 bg-gradient-to-br from-[#DDF792]/25 via-[var(--surface-card)] to-[#818CF8]/10">
+      <section id="avatars-studio" className="max-w-6xl mx-auto px-3.5 sm:px-8 py-8 sm:py-12 border-t border-[var(--border-subtle)]">
+        <div className="ks-card p-4 sm:p-8 bg-gradient-to-br from-[#DDF792]/25 via-[var(--surface-card)] to-[#818CF8]/10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
             <div className="lg:col-span-5 space-y-3">
               <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#164C39] text-[#DDF792] text-[11px] font-bold uppercase tracking-wider">
@@ -535,12 +535,12 @@ export default function HomePage() {
                   <button
                     type="button"
                     onClick={() => setStudioOpen(true)}
-                    className="ks-btn-primary text-xs min-h-[40px]"
+                    className="ks-btn-primary text-xs px-4 !min-h-[40px]"
                   >
-                    Open All 50 3D Avatars Studio
+                    All 50 3D Avatars
                   </button>
-                  <Link href="/leaderboard" className="ks-btn-secondary text-xs min-h-[40px]">
-                    See Dancing Leaderboard →
+                  <Link href="/leaderboard" className="ks-btn-secondary text-xs px-4 !min-h-[40px]">
+                    Leaderboard →
                   </Link>
                 </div>
               </div>
@@ -607,13 +607,13 @@ export default function HomePage() {
       </section>
 
       {/* Interactive Live Resume & Proof Score Section */}
-      <section id="resume-score" className="max-w-6xl mx-auto px-4 sm:px-8 py-14 border-t border-[var(--border-subtle)]">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-          <div className="lg:col-span-5 space-y-4">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#DDF792]/70 text-[#164C39] text-[11px] font-bold uppercase tracking-wider">
-              <Award className="w-3.5 h-3.5" /> Try It Live · Zero Sign-Up Required
+      <section id="resume-score" className="max-w-6xl mx-auto px-3.5 sm:px-8 py-9 sm:py-14 border-t border-[var(--border-subtle)]">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-center">
+          <div className="lg:col-span-5 space-y-3 sm:space-y-4">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#DDF792]/70 text-[#164C39] text-[10px] sm:text-[11px] font-bold uppercase tracking-wider">
+              <Award className="w-3.5 h-3.5 shrink-0" /> Try It Live · Zero Sign-Up Required
             </span>
-            <h2 className="font-display text-3xl sm:text-4xl font-bold leading-tight">
+            <h2 className="font-display text-2xl sm:text-4xl font-bold leading-tight">
               Drop your resume. See your Startup Readiness Score in seconds.
             </h2>
             <p className="text-sm text-[var(--text-muted)] leading-relaxed">
@@ -637,12 +637,12 @@ export default function HomePage() {
       </section>
 
       {/* Interactive 3D Animated Product Demo + Calm 4-Step Walkthrough */}
-      <section id="how-it-works" className="max-w-6xl mx-auto px-4 sm:px-8 py-14 border-t border-[var(--border-subtle)]">
-        <div className="text-center max-w-2xl mx-auto mb-8">
-          <div className="text-xs font-bold uppercase tracking-widest text-[#164C39] dark:text-[#DDF792]">
+      <section id="how-it-works" className="max-w-6xl mx-auto px-3.5 sm:px-8 py-9 sm:py-14 border-t border-[var(--border-subtle)]">
+        <div className="text-center max-w-2xl mx-auto mb-6 sm:mb-8">
+          <div className="text-[11px] sm:text-xs font-bold uppercase tracking-widest text-[#164C39] dark:text-[#DDF792]">
             3D Interactive UI/UX Demo · How KaryaSprout Works
           </div>
-          <h2 className="font-display text-3xl sm:text-4xl font-bold mt-1">
+          <h2 className="font-display text-2xl sm:text-4xl font-bold mt-1">
             Watch builders climb ladders, code features &amp; get hired live.
           </h2>
           <p className="text-xs sm:text-sm text-[var(--text-muted)] mt-2">
@@ -673,29 +673,29 @@ export default function HomePage() {
       </section>
 
       {/* Live Audited Internships & Startup Jobs Board */}
-      <section id="roles" className="max-w-6xl mx-auto px-4 sm:px-8 py-14 border-t border-[var(--border-subtle)]">
-        <div className="ks-card p-6 sm:p-8 space-y-5">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+      <section id="roles" className="max-w-6xl mx-auto px-3.5 sm:px-8 py-9 sm:py-14 border-t border-[var(--border-subtle)]">
+        <div className="ks-card p-4 sm:p-8 space-y-4 sm:space-y-5">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-3 sm:gap-4">
             <div>
-              <div className="text-xs font-bold uppercase tracking-widest text-[#164C39] dark:text-[#DDF792]">
+              <div className="text-[11px] sm:text-xs font-bold uppercase tracking-widest text-[#164C39] dark:text-[#DDF792]">
                 Live Verified Board
               </div>
-              <h2 className="font-display text-2xl sm:text-3xl font-bold mt-1">
-                Open Internships & Startup Jobs
+              <h2 className="font-display text-xl sm:text-3xl font-bold mt-1">
+                Open Internships &amp; Startup Jobs
               </h2>
             </div>
 
-            <div className="inline-flex p-1 rounded-full bg-[var(--surface-muted)] border border-[var(--border-subtle)] self-start">
+            <div className="w-full sm:w-auto grid grid-cols-3 sm:inline-flex p-1 rounded-full bg-[var(--surface-muted)] border border-[var(--border-subtle)]">
               {[
                 { id: 'all', label: 'All' },
                 { id: 'internship', label: 'Internships' },
-                { id: 'job', label: 'Startup Jobs' },
+                { id: 'job', label: 'Jobs' },
               ].map((t) => (
                 <button
                   key={t.id}
                   type="button"
                   onClick={() => setOppType(t.id as any)}
-                  className={`px-4 py-1.5 rounded-full text-xs font-bold transition-colors ${
+                  className={`px-2.5 sm:px-4 py-1.5 rounded-full text-[11px] sm:text-xs font-bold transition-colors truncate ${
                     oppType === t.id ? 'bg-[#164C39] text-white' : 'text-[var(--text-muted)]'
                   }`}
                 >
@@ -705,57 +705,59 @@ export default function HomePage() {
             </div>
           </div>
 
-          <form onSubmit={handleSearch} className="space-y-3">
-            <div className="flex flex-col sm:flex-row gap-2.5">
+          <form onSubmit={handleSearch} className="space-y-2.5 sm:space-y-3">
+            <div className="flex flex-col sm:flex-row gap-2 sm:gap-2.5">
               <div className="relative flex-1 min-w-0">
                 <Search className="w-4 h-4 text-[var(--text-muted)] absolute left-3.5 top-3.5" />
                 <input
                   type="text"
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
-                  placeholder="Search React, Node.js, Design, AI, Hyderabad, Bengaluru..."
-                  className="w-full min-w-0 min-h-[44px] pl-10 pr-3 rounded-full border border-[var(--border-subtle)] bg-[var(--surface-muted)] text-sm"
+                  placeholder="Search React, Node, Design, AI, City..."
+                  className="w-full min-w-0 min-h-[42px] sm:min-h-[44px] pl-10 pr-3 rounded-full border border-[var(--border-subtle)] bg-[var(--surface-muted)] text-xs sm:text-sm"
                 />
               </div>
-              <select
-                value={city}
-                onChange={(e) => setCity(e.target.value)}
-                aria-label="Filter by city"
-                className="min-h-[44px] px-4 rounded-full border border-[var(--border-subtle)] bg-[var(--surface-card)] text-sm"
-              >
-                <option value="all">All Cities</option>
-                <option value="Hyderabad">Hyderabad</option>
-                <option value="Bengaluru">Bengaluru</option>
-                <option value="Mumbai">Mumbai</option>
-                <option value="Delhi NCR">Delhi NCR</option>
-                <option value="Pune">Pune</option>
-                <option value="Chennai">Chennai</option>
-                <option value="Gurugram">Gurugram</option>
-                <option value="Noida">Noida</option>
-                <option value="Kolkata">Kolkata</option>
-                <option value="Ahmedabad">Ahmedabad</option>
-                <option value="Jaipur">Jaipur</option>
-                <option value="Kochi">Kochi</option>
-                <option value="custom">✏️ Custom City...</option>
-              </select>
-              <select
-                value={stipendPreset}
-                onChange={(e) => setStipendPreset(e.target.value)}
-                aria-label="Filter by stipend"
-                className="min-h-[44px] px-4 rounded-full border border-[var(--border-subtle)] bg-[var(--surface-card)] text-sm"
-              >
-                <option value="0">Any Stipend</option>
-                <option value="paid">Paid Only</option>
-                <option value="5000">₹5,000+/mo</option>
-                <option value="10000">₹10,000+/mo</option>
-                <option value="15000">₹15,000+/mo</option>
-                <option value="25000">₹25,000+/mo</option>
-                <option value="40000">₹40,000+/mo</option>
-                <option value="60000">₹60,000+/mo</option>
-                <option value="100000">₹1,00,000+/mo</option>
-                <option value="custom">✏️ Custom ₹...</option>
-              </select>
-              <button type="submit" className="ks-btn-lime">
+              <div className="grid grid-cols-2 sm:contents gap-2">
+                <select
+                  value={city}
+                  onChange={(e) => setCity(e.target.value)}
+                  aria-label="Filter by city"
+                  className="min-w-0 min-h-[42px] sm:min-h-[44px] px-3 sm:px-4 rounded-full border border-[var(--border-subtle)] bg-[var(--surface-card)] text-xs sm:text-sm"
+                >
+                  <option value="all">All Cities</option>
+                  <option value="Hyderabad">Hyderabad</option>
+                  <option value="Bengaluru">Bengaluru</option>
+                  <option value="Mumbai">Mumbai</option>
+                  <option value="Delhi NCR">Delhi NCR</option>
+                  <option value="Pune">Pune</option>
+                  <option value="Chennai">Chennai</option>
+                  <option value="Gurugram">Gurugram</option>
+                  <option value="Noida">Noida</option>
+                  <option value="Kolkata">Kolkata</option>
+                  <option value="Ahmedabad">Ahmedabad</option>
+                  <option value="Jaipur">Jaipur</option>
+                  <option value="Kochi">Kochi</option>
+                  <option value="custom">✏️ Custom City...</option>
+                </select>
+                <select
+                  value={stipendPreset}
+                  onChange={(e) => setStipendPreset(e.target.value)}
+                  aria-label="Filter by stipend"
+                  className="min-w-0 min-h-[42px] sm:min-h-[44px] px-3 sm:px-4 rounded-full border border-[var(--border-subtle)] bg-[var(--surface-card)] text-xs sm:text-sm"
+                >
+                  <option value="0">Any Stipend</option>
+                  <option value="paid">Paid Only</option>
+                  <option value="5000">₹5,000+/mo</option>
+                  <option value="10000">₹10,000+/mo</option>
+                  <option value="15000">₹15,000+/mo</option>
+                  <option value="25000">₹25,000+/mo</option>
+                  <option value="40000">₹40,000+/mo</option>
+                  <option value="60000">₹60,000+/mo</option>
+                  <option value="100000">₹1,00,000+/mo</option>
+                  <option value="custom">✏️ Custom ₹...</option>
+                </select>
+              </div>
+              <button type="submit" className="ks-btn-lime self-center sm:self-auto px-6 !min-h-[42px] sm:!min-h-[44px] text-xs sm:text-sm">
                 Find Roles
               </button>
             </div>
@@ -855,49 +857,49 @@ export default function HomePage() {
       </section>
 
       {/* Three Tailored Ecosystems */}
-      <section className="max-w-6xl mx-auto px-4 sm:px-8 py-14 border-t border-[var(--border-subtle)]">
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
-          <div className="ks-card p-6 flex flex-col justify-between gap-5">
+      <section className="max-w-6xl mx-auto px-3.5 sm:px-8 py-9 sm:py-14 border-t border-[var(--border-subtle)]">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-5">
+          <div className="ks-card p-5 sm:p-6 flex flex-col justify-between gap-4 sm:gap-5">
             <div className="space-y-2.5">
               <div className="w-10 h-10 rounded-2xl bg-[#DDF792] text-[#164C39] flex items-center justify-center">
                 <Briefcase className="w-5 h-5" />
               </div>
-              <h3 className="font-display text-xl font-bold">Students & Job Seekers</h3>
+              <h3 className="font-display text-lg sm:text-xl font-bold">Students &amp; Job Seekers</h3>
               <p className="text-xs text-[var(--text-muted)] leading-relaxed">
-                Upload your resume, link LinkedIn & portfolio, and apply to audited startup internships & jobs with live updates.
+                Upload your resume, link LinkedIn &amp; portfolio, and apply to audited startup internships &amp; jobs with live updates.
               </p>
             </div>
-            <button type="button" onClick={openAuthModal} className="ks-btn-primary w-full text-xs">
+            <button type="button" onClick={openAuthModal} className="ks-btn-primary self-start sm:self-stretch sm:w-full px-5 text-xs">
               Join Free as Builder
             </button>
           </div>
 
-          <div className="rounded-[20px] p-6 bg-[#1C2720] text-white flex flex-col justify-between gap-5">
+          <div className="rounded-[20px] p-5 sm:p-6 bg-[#1C2720] text-white flex flex-col justify-between gap-4 sm:gap-5">
             <div className="space-y-2.5">
               <div className="w-10 h-10 rounded-2xl bg-[#DDF792] text-[#1C2720] flex items-center justify-center">
                 <Building2 className="w-5 h-5" />
               </div>
-              <h3 className="font-display text-xl font-bold">Startup Founders & Teams</h3>
+              <h3 className="font-display text-lg sm:text-xl font-bold">Startup Founders &amp; Teams</h3>
               <p className="text-xs text-white/75 leading-relaxed">
-                Register with your company email, website, and LinkedIn. Review proof-first applicants with private team notes & live chat.
+                Register with your company email, website, and LinkedIn. Review proof-first applicants with private team notes &amp; live chat.
               </p>
             </div>
-            <a href={ADMIN_PORTAL_URL} target="_blank" rel="noreferrer" className="ks-btn-lime w-full text-xs">
+            <a href={ADMIN_PORTAL_URL} target="_blank" rel="noreferrer" className="ks-btn-lime self-start sm:self-stretch sm:w-full px-5 text-xs">
               Open Founder Portal
             </a>
           </div>
 
-          <div className="ks-card p-6 flex flex-col justify-between gap-5">
+          <div className="ks-card p-5 sm:p-6 flex flex-col justify-between gap-4 sm:gap-5">
             <div className="space-y-2.5">
               <div className="w-10 h-10 rounded-2xl bg-[#164C39] text-[#DDF792] flex items-center justify-center">
                 <GraduationCap className="w-5 h-5" />
               </div>
-              <h3 className="font-display text-xl font-bold">Colleges & Institutes</h3>
+              <h3 className="font-display text-lg sm:text-xl font-bold">Colleges &amp; Institutes</h3>
               <p className="text-xs text-[var(--text-muted)] leading-relaxed">
                 Verify your institute domain, create student cohort invite codes, and monitor consented startup placement outcomes.
               </p>
             </div>
-            <a href={ADMIN_PORTAL_URL} target="_blank" rel="noreferrer" className="ks-btn-secondary w-full text-xs">
+            <a href={ADMIN_PORTAL_URL} target="_blank" rel="noreferrer" className="ks-btn-secondary self-start sm:self-stretch sm:w-full px-5 text-xs">
               Open College Portal
             </a>
           </div>

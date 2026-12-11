@@ -32,29 +32,29 @@ export function MiniatureWorkspacePreview({
   return (
     <div className="w-full max-w-4xl mx-auto rounded-[24px] border border-[var(--border-subtle)] bg-[var(--surface-card)] shadow-[0_24px_70px_rgba(28,39,32,0.12)] overflow-hidden text-left">
       {/* Window Chrome */}
-      <div className="px-4 py-3 border-b border-[var(--border-subtle)] bg-[var(--surface-muted)] flex items-center justify-between gap-3">
+      <div className="px-3 sm:px-4 py-2.5 sm:py-3 border-b border-[var(--border-subtle)] bg-[var(--surface-muted)] flex items-center justify-between gap-2">
         <div className="flex items-center gap-1.5 shrink-0">
-          <span className="w-3 h-3 rounded-full bg-[#E57368]" />
-          <span className="w-3 h-3 rounded-full bg-[#F2C96B]" />
-          <span className="w-3 h-3 rounded-full bg-[#6BC48B]" />
+          <span className="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-[#E57368]" />
+          <span className="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-[#F2C96B]" />
+          <span className="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-[#6BC48B]" />
         </div>
-        <div className="px-3.5 py-1 rounded-full bg-[var(--surface-card)] border border-[var(--border-subtle)] text-[11px] font-mono text-[var(--text-muted)] truncate max-w-[260px]">
+        <div className="hidden sm:block px-3.5 py-1 rounded-full bg-[var(--surface-card)] border border-[var(--border-subtle)] text-[11px] font-mono text-[var(--text-muted)] truncate max-w-[260px]">
           app.karyasprout.in / interactive-preview
         </div>
-        <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-[#164C39] dark:text-[#DDF792] shrink-0">
+        <span className="inline-flex items-center gap-1.5 text-[10px] sm:text-[11px] font-semibold text-[#164C39] dark:text-[#DDF792] shrink-0">
           <span className="w-2 h-2 rounded-full bg-[#164C39] dark:bg-[#DDF792] animate-pulse" />
           Live UX Demo
         </span>
       </div>
 
       {/* Framed Miniature Workspace Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-12 min-h-[360px]">
+      <div className="grid grid-cols-1 md:grid-cols-12 md:min-h-[360px]">
         {/* Mini Sidebar */}
-        <div className="md:col-span-3 border-b md:border-b-0 md:border-r border-[var(--border-subtle)] p-3 bg-[var(--surface-muted)]/50 flex md:flex-col gap-1.5 overflow-x-auto">
+        <div className="md:col-span-3 border-b md:border-b-0 md:border-r border-[var(--border-subtle)] p-2 sm:p-3 bg-[var(--surface-muted)]/50 grid grid-cols-3 md:flex md:flex-col gap-1.5">
           {[
-            { id: 'inbox', label: 'Founder Inbox', icon: Inbox, badge: 'Live' },
-            { id: 'rewrite', label: 'Pitch Rewrite', icon: Wand2, badge: 'Try' },
-            { id: 'timeline', label: 'Status Timeline', icon: GitCommitHorizontal, badge: '4 steps' },
+            { id: 'inbox', label: 'Founder Inbox', shortLabel: 'Inbox', icon: Inbox, badge: 'Live' },
+            { id: 'rewrite', label: 'Pitch Rewrite', shortLabel: 'Pitch', icon: Wand2, badge: 'Try' },
+            { id: 'timeline', label: 'Status Timeline', shortLabel: 'Timeline', icon: GitCommitHorizontal, badge: '4 steps' },
           ].map((item) => {
             const Icon = item.icon;
             const active = tab === item.id;
@@ -63,18 +63,19 @@ export function MiniatureWorkspacePreview({
                 key={item.id}
                 type="button"
                 onClick={() => setTab(item.id as any)}
-                className={`flex items-center justify-between gap-2 px-3 min-h-[42px] rounded-xl text-xs font-semibold transition-all shrink-0 ${
+                className={`flex items-center justify-center md:justify-between gap-1.5 px-2 sm:px-3 min-h-[38px] sm:min-h-[42px] rounded-xl text-[11px] sm:text-xs font-semibold transition-all min-w-0 ${
                   active
                     ? 'bg-[#164C39] text-white dark:bg-[#DDF792] dark:text-[#0E1511] shadow-xs'
                     : 'text-[var(--text-muted)] hover:bg-[var(--surface-card)] hover:text-[var(--text-ink)]'
                 }`}
               >
-                <span className="inline-flex items-center gap-2 truncate">
+                <span className="inline-flex items-center gap-1.5 truncate">
                   <Icon className="w-3.5 h-3.5 shrink-0" />
-                  <span>{item.label}</span>
+                  <span className="sm:hidden truncate">{item.shortLabel}</span>
+                  <span className="hidden sm:inline truncate">{item.label}</span>
                 </span>
                 <span
-                  className={`text-[10px] px-1.5 py-0.5 rounded-full hidden sm:inline ${
+                  className={`text-[10px] px-1.5 py-0.5 rounded-full hidden md:inline shrink-0 ${
                     active ? 'bg-white/20 text-current' : 'bg-[var(--surface-card)] text-[var(--text-muted)]'
                   }`}
                 >
@@ -97,7 +98,7 @@ export function MiniatureWorkspacePreview({
         </div>
 
         {/* Interactive Stage Canvas */}
-        <div className="md:col-span-9 p-5 sm:p-6 flex flex-col justify-between gap-4 min-w-0">
+        <div className="md:col-span-9 p-3.5 sm:p-6 flex flex-col justify-between gap-3.5 sm:gap-4 min-w-0">
           {tab === 'inbox' && (
             <div className="space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[var(--border-subtle)]">
@@ -127,21 +128,21 @@ export function MiniatureWorkspacePreview({
                   </div>
                 ) : (
                   <div className="p-3.5 rounded-2xl border border-dashed border-[#164C39]/40 bg-[#DDF792]/20 space-y-2.5">
-                    <div className="flex items-center justify-between gap-2 text-[11px] font-bold text-[#164C39] dark:text-[#DDF792]">
+                    <div className="flex flex-wrap items-center justify-between gap-1.5 text-[10px] sm:text-[11px] font-bold text-[#164C39] dark:text-[#DDF792]">
                       <span className="inline-flex items-center gap-1">
-                        <Sparkles className="w-3.5 h-3.5" /> Draft reply awaiting your approval
+                        <Sparkles className="w-3.5 h-3.5 shrink-0" /> Draft reply awaiting approval
                       </span>
                       <span>Human-in-the-loop</span>
                     </div>
-                    <p className="text-xs text-[var(--text-ink)]">
+                    <p className="text-xs text-[var(--text-ink)] leading-relaxed">
                       “Thank you! Thursday 4:00 PM IST works great—looking forward to walking through the architecture and live demo.”
                     </p>
                     <button
                       type="button"
                       onClick={() => setApprovedReply(true)}
-                      className="ks-btn-primary min-h-[36px] px-4 py-1.5 text-xs"
+                      className="ks-btn-primary !min-h-[38px] px-4 py-1.5 text-xs"
                     >
-                      <Send className="w-3.5 h-3.5" /> Approve & Send in Preview
+                      <Send className="w-3.5 h-3.5 shrink-0" /> Approve &amp; Send
                     </button>
                   </div>
                 )}

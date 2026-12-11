@@ -1172,6 +1172,12 @@ body {
   .ks-btn-primary,
   .ks-btn-lime,
   .ks-btn-secondary {
-    min-height: 44px;
+    min-height: 42px;
+    max-width: 100%;
+    padding-left: 1rem;
+    padding-right: 1rem;
+    white-space: normal;
+    text-align: center;
+    line-height: 1.25;
   }
 }
